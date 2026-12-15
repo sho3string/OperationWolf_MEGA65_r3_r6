@@ -1,29 +1,64 @@
-Operation Wolf for MEGA65
-=========================
+Operation Wolf for MEGA65 aka OperationWolf_MEGA65_r3_r6
+========================================================
 
-MEGA65 port done in 2026 by sho3string
+done in 2026 by sho3string
 
-Operation Wolf for MEGA65 is licensed under the terms of GNU/GPL v3, for more information please read the file LICENSE
-Parts of it are licensed under other Free-software licenses as described in the source code
+https://github.com/sho3string
 
-Operation Wolf for MEGA65:
-------------------
+OperationWolf_MEGA65_r3_r6 is licensed under the terms of GNU/GPL v3, for more information please read the file LICENSE
+Parts of OperationWolf_MEGA65_r3_r6 are licensed under other Free-software licenses as described in the source code
 
-  Operation Wolf for MEGA65 is a port of jtrastan, part of jtcores
-      done by Jose Tejada Gomez (jotego)
-      Original GitHub Repository: https://github.com/jotego/jtcores (cores/rastan, commit c67a931)
-      Uses JTFRAME, jt5205 and the fx68k 68000 core (Jorge Cwik), all GPL v3
-      Uses IKAOPM (YM2151) and IKA87AD (uPD78C11 for the Taito C-chip) by Raki,
-      BSD 2-clause style licenses, see CORE/jotego/*/LICENSE*
+OperationWolf_MEGA65_r3_r6:
+---------------------------
 
-Other than that and my own work, Operation Wolf for MEGA65 uses:
----------------------------------------------------------
-  
+  OperationWolf_MEGA65_r3_r6 is a port of Jotego's Rastan core (jtrastan),
+  which also runs Operation Wolf
+      done by Jose Tejada (Jotego)
+      Original GitHub Repository: https://github.com/jotego/jtcores (cores/rastan)
+      The jtrastan core is a native multi-platform core (MiSTer, MiST, SiDi,
+      Pocket and others) built on Jotego's JTFRAME framework; it was not ported
+      from another FPGA platform.
+      Significant contributors:
+      * Jose Tejada (Jotego): jtrastan, the Taito PC080SN/PC090OJ/PC060HA/
+        TC0060DCA models, the C-chip integration, JTFRAME (including the
+        light-gun and crosshair modules) and the download/ROM infrastructure
+      * The Jotego Patreon supporters who sponsored the core's development
+
+  jtrastan uses the following submodules:
+
+  * IKAOPM: YM2151 FM sound chip, done by Raki (ika-musume)
+    https://github.com/ika-musume/IKAOPM
+
+  * IKA87AD: NEC uPD78C11 microcontroller, used for the Taito C-chip,
+    done by Raki (ika-musume)
+    https://github.com/ika-musume
+
+  * JT5205: OKI MSM5205 ADPCM decoder, done by Jose Tejada (Jotego)
+    https://github.com/jotego/jt5205
+
+  * FX68K: cycle-exact MC68000 CPU (main CPU), done by Jorge Cwik
+    https://github.com/ijor/fx68k
+
+  * T80: Z80 CPU (sound CPU), done by Daniel Wallner,
+    with fixes by MikeJ, Wolfgang Scherr, Sorgelig and others
+    (used through JTFRAME's jtframe_z80 wrapper)
+
+  * Hardware documentation and reference behaviour from MAME's Taito
+    Operation Wolf driver (opwolf.cpp) and the MAME team
+    https://github.com/mamedev/mame
+
+Other than that and my own work, OperationWolf_MEGA65_r3_r6 uses:
+-----------------------------------------------------------------
+
   * MiSTer2MEGA65 by The MiSTer2MEGA65 Development Team
     https://github.com/sy2002/MiSTer2MEGA65
 
   * QNICE Co-Processor and System-on-a-Chip for file operations and on-screen-menu by The QNICE Development Team
     https://github.com/sy2002/QNICE-FPGA
+
+  * Amiga mouse direction tables taken from the MEGA65 core's mouse input
+    (mouse_input.vhdl) by Paul Gardner-Stephen
+    https://github.com/MEGA65/mega65-core
 
   * Various MEGA65 drivers taken from the MEGA65 VHDL source by Paul Gardner-Stephen
     https://github.com/MEGA65/mega65-core
